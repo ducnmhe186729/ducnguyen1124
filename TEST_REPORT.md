@@ -1,0 +1,71 @@
+# Kết quả kiểm tra
+
+- Biên dịch toàn bộ Java với Java 17 / Eclipse compiler: thành công.
+- Jasper Tomcat 10.1.17 biên dịch toàn bộ JSP: 0 lỗi.
+- SQL Server: tạo schema trên database QA riêng và chạy lại migration lần hai: thành công.
+- 60 kiểm tra HTTP với Tomcat và SQL Server thật trên database QA: đạt.
+- 6 kiểm tra PasswordUtil: hash admin123@, sai mật khẩu, salt ngẫu nhiên, round-trip, hash lỗi, số vòng vượt giới hạn: đạt.
+- Ant đã đóng gói, nhưng javac trong môi trường kiểm thử có cảnh báo lỗi quyền đọc đường dẫn Windows. WAR đính kèm được đóng từ các class đã biên dịch và chạy HTTP bằng Eclipse compiler; chưa kiểm chứng thao tác Open Project/Run trực tiếp qua giao diện NetBeans.
+- Không thay đổi database ClinicManagement đang có của người dùng. Cấu hình đóng gói không chứa mật khẩu database thật.
+
+## Các kiểm tra HTTP đạt
+- Anonymous /doctors redirects to login
+- CSS is served
+- Direct JSP cannot render data
+- Wrong password fails
+- Admin login + Dashboard
+- Render /doctors
+- Render /patients
+- Render /appointments
+- Render /users
+- Render /profile
+- Render /doctors?action=create
+- Render /patients?action=create
+- Render /appointments?action=create
+- CSRF missing blocked
+- Create doctor
+- HTML output escaped
+- Edit doctor form
+- Update doctor
+- Patient registration
+- Registration cannot choose ADMIN
+- Patient forbidden create doctor
+- Patient forbidden POST doctor
+- Patient forbidden users
+- Patient profile page
+- Create doctor account
+- Doctor own patient list initially empty
+- Patient booking ignores forged patientId
+- Appointment detail
+- Doctor sees assigned patient
+- Doctor cannot complete future visit
+- Duplicate slot blocked
+- Register second patient
+- Other patient cannot read visit
+- Other patient cannot cancel visit
+- Patient cannot delete visit
+- Admin edit appointment form
+- Admin delete confirmation
+- FK protects linked doctor
+- Patient cancels own future visit
+- Cancelled slot can be booked
+- Patient profile update
+- Profile update did not grant admin
+- Logout redirects login
+- Protected page after logout redirects
+- Admin cannot lock self
+- Admin still active
+- Concurrent same-slot bookings: exactly one committed
+- Invalid slot :15 rejected
+- Doctor cannot create appointment
+- Admin locks patient
+- Existing patient session revoked on next request
+- Admin unlocks patient
+- Unlocked patient can login
+- Own password change requires old password
+- Own password change
+- New password login succeeds
+- Patient cannot alter future appointment by edit action
+- CSRF forged logout rejected
+- Failed logout leaves session valid
+- Direct internal form cannot bypass controller
